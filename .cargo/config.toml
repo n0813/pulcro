@@ -1,0 +1,13 @@
+# GPUI's D3D11 renderer normally compiles its HLSL shaders with fxc.exe from the
+# Windows SDK. This project ships precompiled shaders in `.gpui-shaders` (built
+# offline with D3DCompile, see tools/compile_shaders.c), so the build works
+# without the Windows SDK installed.
+[env]
+# `relative = true` resolves the path against the project root.
+GPUI_SHADERS_DIR = { value = ".gpui-shaders", relative = true }
+
+# With the GNU toolchain, GNU ld prints a harmless ".rsrc merge failure: multiple
+# non-default manifests" warning when GPUI's embedded manifest is linked. The
+# manifest is still applied correctly; silence the noisy linker note.
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-A", "linker_messages"]
